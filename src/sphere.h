@@ -30,7 +30,7 @@ static inline bool sphere_hit(sphere sp, ray r, interval ray_t,
 
   if (!interval_surrounds(ray_t,root)) {
     root = (h + sqrtd) / a;
-    if (interval_surrounds(ray_t,root))
+    if (!interval_surrounds(ray_t,root))
       return false;
   }
   rec->t = root;
