@@ -1,0 +1,4 @@
+main
+*.rdi
+*.ppm
+test.c
