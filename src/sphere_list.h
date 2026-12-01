@@ -39,6 +39,11 @@ static inline void spherelist_push(SphereList *list, sphere object) {
   }
   list->objects[list->size++] = object;
 }
+static inline void spherelist_free(SphereList *list){
+    list->size = 0;
+    list->capacity = 0;
+    free(list->objects);
+}
 static inline bool spherelist_hit(SphereList list, ray r,interval ray_t, hit_record *rec) {
   hit_record temp_rec;
   bool hit_anything = false;
