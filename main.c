@@ -20,7 +20,7 @@ double hit_sphere(point3 center, double radius, ray r);
 
 color ray_color(ray r, SphereList *world) {
   hit_record rec;
-  if (spherelist_hit(*world, r, 0, INFINITY, &rec)) {
+  if (spherelist_hit(*world, r,INTERVAL(0, INFINITY), &rec)) {
     return vec3_scalar(vec3_add(rec.normal, (color)VEC3(1, 1, 1)), 0.5);
   }
   vec3 unit_direction = vec3_unit(r.dir);

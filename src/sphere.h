@@ -3,6 +3,7 @@
 
 #include "hittable.h"
 #include "ray.h"
+#include "interval.h"
 #include "vec3.h"
 #include <math.h>
 
@@ -14,7 +15,7 @@ typedef struct sphere {
 static inline sphere sphere_create(point3 center, double radius) {
   return (sphere){.center = center, .radius = fmax(0.0, radius)};
 }
-static inline bool sphere_hit(sphere sp, ray r, double ray_tmin, double ray_tmax,
+static inline bool sphere_hit(sphere sp, ray r, interval ray_t,
                 hit_record *rec) {
   vec3 oc = vec3_sub(sp.center, r.orig);
   double a = vec3_length_squared(r.dir);
@@ -27,9 +28,9 @@ static inline bool sphere_hit(sphere sp, ray r, double ray_tmin, double ray_tmax
   // find the nearest root that lies in the acceptable range.
   double root = (h - sqrtd) / a;
 
-  if (root <= ray_tmin || ray_tmax <= root) {
+  if (!interval_surrounds(ray_t,root)) {
     root = (h + sqrtd) / a;
-    if (root <= ray_tmin || ray_tmax <= root)
+    if (interval_surrounds(ray_t,root))
       return false;
   }
   rec->t = root;

@@ -2,6 +2,7 @@
 #define HITTABLE_LIST_H
 
 #include "hittable.h"
+#include "interval.h"
 #include "sphere.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,13 +39,12 @@ static inline void spherelist_push(SphereList *list, sphere object) {
   }
   list->objects[list->size++] = object;
 }
-static inline bool spherelist_hit(SphereList list, ray r, double ray_tmin,
-                                  double ray_tmax, hit_record *rec) {
+static inline bool spherelist_hit(SphereList list, ray r,interval ray_t, hit_record *rec) {
   hit_record temp_rec;
   bool hit_anything = false;
-  double closest_so_far = ray_tmax;
+  double closest_so_far = ray_t.max;
   for (size_t i = 0; i < list.size; i++) {
-    if (sphere_hit(list.objects[i], r, ray_tmin, closest_so_far, &temp_rec)) {
+    if (sphere_hit(list.objects[i], r,INTERVAL(ray_t.min,closest_so_far), &temp_rec)) {
       hit_anything = true;
       closest_so_far = temp_rec.t;
       *rec = temp_rec;
