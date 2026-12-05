@@ -6,7 +6,7 @@
 #include "vec3.h"
 
 typedef struct camera {
-    int image_width, image_height, samples_per_pixel;
+    int image_width, image_height, samples_per_pixel, max_depth;
     double aspect_ratio, pixel_samples_scale;
     point3 center, pixel00_loc;
     // pixel_delta_u offset to pixel to the right
@@ -15,12 +15,13 @@ typedef struct camera {
 } camera;
 
 static void _camera_initialize(camera *c);
-static ray _get_ray(camera c,int i, int j);
+static ray _get_ray(camera c, int i, int j);
 static vec3 _sample_square();
 static inline camera camera_init(int image_width, double aspect_ratio,
-                                 int samples_per_pixel) {
+                                 int samples_per_pixel, int max_depth) {
     return (camera){.image_width = image_width,
                     .samples_per_pixel = samples_per_pixel,
+                    .max_depth = max_depth,
                     .aspect_ratio = aspect_ratio};
 }
 static inline void camera_render(camera c, SphereList *world) {
@@ -32,9 +33,10 @@ static inline void camera_render(camera c, SphereList *world) {
             color pixel_color = VEC3(0, 0, 0);
             for (int sample = 0; sample < c.samples_per_pixel; sample++) {
                 ray r = _get_ray(c, i, j);
-                pixel_color = vec3_add(pixel_color, ray_color(r, world));
+                pixel_color =
+                    vec3_add(pixel_color, ray_color(r, c.max_depth, world));
             }
-            write_color(vec3_scalar(pixel_color,c.pixel_samples_scale ));
+            write_color(vec3_scalar(pixel_color, c.pixel_samples_scale));
         }
     }
 };
@@ -63,13 +65,11 @@ static void _camera_initialize(camera *c) {
         (vec3_scalar(vec3_add(c->pixel_delta_u, c->pixel_delta_v), 0.5)));
 };
 
-
 static ray _get_ray(camera c, int i, int j) {
     vec3 offset = _sample_square();
     vec3 pixel_sample = vec3_add(
-        c.pixel00_loc,
-        vec3_add(vec3_scalar(c.pixel_delta_u, i + offset.x),
-                 vec3_scalar(c.pixel_delta_v, j + offset.y)));
+        c.pixel00_loc, vec3_add(vec3_scalar(c.pixel_delta_u, i + offset.x),
+                                vec3_scalar(c.pixel_delta_v, j + offset.y)));
     point3 ray_origin = c.center;
     vec3 ray_direction = vec3_sub(pixel_sample, ray_origin);
     return (ray){.dir = ray_direction, .orig = ray_origin};
