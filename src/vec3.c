@@ -10,6 +10,11 @@ double vec3_dot(vec3 u, vec3 v) { return (u.x * v.x + u.y * v.y + u.z * v.z); }
 vec3 vec3_scalar(vec3 u, double t) {
     return (vec3){(t * u.x), (t * u.y), (t * u.z)};
 }
+
+vec3 vec3_add_scalar(vec3 u, double t) {
+    return (vec3){(u.x + t), (u.y + t), (u.z + t)};
+}
+
 vec3 vec3_div(vec3 u, double t) {
     assert(t != 0.0);
     return vec3_scalar(u, (1 / t));

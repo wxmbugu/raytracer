@@ -10,6 +10,7 @@ double vec3_magnitude(vec3 vec3);
 /* calculate the dot product of two vectors. */
 double vec3_dot(vec3 u, vec3 v);
 vec3 vec3_scalar(vec3 u, double t);
+vec3 vec3_add_scalar(vec3 u, double t);
 vec3 vec3_add(vec3 u, vec3 v);
 vec3 vec3_sub(vec3 u, vec3 v);
 vec3 vec3_mult(vec3 u, vec3 v);

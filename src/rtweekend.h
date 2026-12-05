@@ -1,19 +1,26 @@
 #ifndef RTWEEKEND_H
 #define RTWEEKEND_H
 
+#include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
 
 // Constants
 
-const double infinity = INFINITY;
-const double pi = 3.1415926535897932385;
+static const double infinity = INFINITY;
+static const double pi = 3.1415926535897932385;
 
 // Utility Functions
 
 static inline double degrees_to_radians(double degrees) {
     return degrees * pi / 180.0;
+}
+
+static inline double random_double() { return rand() / (RAND_MAX + 1.0); }
+
+static inline double random_double_args(double min,double max){
+ return min + (max-min) * random_double();
 }
 
 // Common Headers
@@ -27,9 +34,10 @@ static inline void write_color(color pixel_color) {
     double r = pixel_color.x;
     double g = pixel_color.y;
     double b = pixel_color.z;
-    int rbyte = (int)(255.999 * r);
-    int gbyte = (int)(255.999 * g);
-    int bbyte = (int)(255.999 * b);
+    const interval intensity = INTERVAL(0.000,0.999);
+    int rbyte = (int)(256 * interval_clamp(intensity,r));
+    int gbyte = (int)(256 * interval_clamp(intensity,g));
+    int bbyte = (int)(256 * interval_clamp(intensity,b));
     fprintf(stdout, "%d %d %d\n", rbyte, gbyte, bbyte);
 }
 

@@ -6,7 +6,7 @@
 
 int main() {
     SphereList world = spherelist_init(12);
-    camera cam = camera_init(400, ASPECT_RATIO);
+    camera cam = camera_init(400, ASPECT_RATIO,100);
     sphere sph_1 = {.center = VEC3(0, 0, -1), .radius = 0.5};
     sphere sph_2 = {.center = VEC3(0, -100.5, -1), .radius = 100};
     spherelist_push(&world, sph_1);
